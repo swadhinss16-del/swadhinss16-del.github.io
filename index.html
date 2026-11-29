@@ -218,6 +218,14 @@
   /* ---------- Aside ---------- */
   .aside .card { padding: 18px; }
   .aside h3 { font-size: 1rem; margin-bottom: 10px; }
+  .alt-sites { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .alt-site { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 92px; padding: 10px 12px; border-radius: 10px; color: #fff; text-decoration: none; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .alt-site:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+  .alt-site b { font-size: .95rem; line-height: 1.1; }
+  .alt-site small { font-size: .72rem; opacity: .8; margin-top: 2px; }
+  .alt-site.motion { background: radial-gradient(circle at 80% 20%, rgba(255,107,74,.9), transparent 55%), linear-gradient(135deg, #2a1f7a, #07070b); }
+  .alt-site.night { background: radial-gradient(ellipse 45% 30% at 50% 28%, rgba(255,226,140,.95), rgba(255,226,140,.2) 70%, transparent 72%), linear-gradient(#0b0e14, #151a23); }
+  .alt-site.night::before { content: "SN"; position: absolute; left: 50%; top: 28%; transform: translate(-50%,-50%) skewX(-6deg); font-weight: 800; font-size: 1.05rem; color: #0a0c10; letter-spacing: -.02em; }
   .link-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: .88rem; border-top: 1px solid var(--line); word-break: break-all; }
   .link-row:first-of-type { border-top: 0; }
   .link-row svg { flex-shrink: 0; color: var(--muted); }
@@ -471,6 +479,14 @@
     </div>
 
     <div class="card">
+      <h3>See this profile as…</h3>
+      <div class="alt-sites">
+        <a class="alt-site motion" href="motion/"><b>Motion</b><small>Animated, interactive</small></a>
+        <a class="alt-site night" href="night/"><b>Night Shift</b><small>Dark-knight noir</small></a>
+      </div>
+    </div>
+
+    <div class="card">
       <h3>swadhin.json</h3>
       <div class="terminal">
         <div class="dots"><i></i><i></i><i></i></div>
@@ -483,7 +499,7 @@
       <div id="careerPath"></div>
     </div>
 
-    <div class="foot">© <span id="year"></span> <span id="footName"></span> · <a href="classic.html">Classic view</a></div>
+    <div class="foot">© <span id="year"></span> <span id="footName"></span> · <a href="motion/">Motion</a> · <a href="night/">Night Shift</a> · <a href="classic.html">Classic view</a></div>
   </aside>
 </div>
 
@@ -551,6 +567,9 @@
 
   document.title = `${P.name} — ${P.title}`;
   $('#pName').textContent = P.name; $('#footName').textContent = P.name;
+  // Sticky sidebar: if it's taller than the window, stick by its bottom so everything stays reachable.
+  const fitAside = () => { const as = document.querySelector('.aside'); if (!as) return; as.style.top = Math.min(84, innerHeight - as.offsetHeight - 12) + 'px'; };
+  addEventListener('resize', fitAside); addEventListener('load', fitAside); setTimeout(fitAside, 0);
   $('.avatar').alt = P.name;
   $('#pHeadline').textContent = P.headline;
   $('#rotator').textContent = P.rotatingWords[0];
@@ -672,6 +691,8 @@
     { label: 'Open LinkedIn', hint: 'Link', run: () => open(P.linkedin, '_blank', 'noopener') },
     { label: 'Send an email', hint: 'Link', run: () => location.href = 'mailto:' + P.email },
     { label: 'Toggle dark mode', hint: 'Action', run: () => $('#themeBtn').click() },
+    { label: 'Open Motion site', hint: 'Site', run: () => { location.href = 'motion/'; } },
+    { label: 'Open Night Shift site', hint: 'Site', run: () => { location.href = 'night/'; } },
   ];
   const skillCmds = Object.entries(skills).filter(([k]) => k !== 'All').flatMap(([cat, list]) => list.map(s => ({ label: s, hint: 'Skill · ' + cat, run: () => { renderSkills(cat); $('#skills').scrollIntoView({ behavior: 'smooth' }); } })));
   const cmds = [...sections, ...extra, ...skillCmds];
