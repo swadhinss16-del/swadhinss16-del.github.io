@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Swadhin Nayak — Senior Software Engineer</title>
+<meta name="description" content="Swadhin Nayak — Senior Software Engineer at Microsoft. Full-stack, cloud and Generative AI engineer with 11+ years of experience." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-2: #f3f2ef;
+    --text: #1c1b19;
+    --muted: #6b6862;
+    --line: #e6e3dd;
+    --accent: #4f46e5;
+    --accent-soft: #eef0ff;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f0f12;
+    --surface: #17171c;
+    --surface-2: #1f1f26;
+    --text: #ececef;
+    --muted: #9a99a3;
+    --line: #2a2a33;
+    --accent: #8b85ff;
+    --accent-soft: #1f1d3a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f0f12; --surface: #17171c; --surface-2: #1f1f26; --text: #ececef;
+      --muted: #9a99a3; --line: #2a2a33; --accent: #8b85ff; --accent-soft: #1f1d3a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.15; letter-spacing: -0.02em; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 12px; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 16px; }
+  .section-lead { color: var(--muted); max-width: 600px; margin-bottom: 48px; }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: "Space Grotesk"; font-weight: 700; font-size: 1.2rem; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; font-size: .95rem; color: var(--muted); }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center; }
+  .menu-btn { display: none; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem; transition: transform .15s, box-shadow .15s; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .btn-ghost { border-color: var(--line); background: var(--surface); }
+
+  /* Hero */
+  .hero { padding: 120px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .85rem; font-weight: 500; margin-bottom: 24px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.2); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 20px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 1.1rem; max-width: 540px; margin-bottom: 32px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+  .avatar { width: 88px; height: 88px; border-radius: 22px; background: linear-gradient(135deg, var(--accent), #ec4899); display: grid; place-items: center; color: #fff; font-family: "Space Grotesk"; font-size: 2rem; font-weight: 700; margin-bottom: 20px; }
+  .hero-card h3 { font-size: 1.3rem; }
+  .hero-card .role { color: var(--muted); margin-bottom: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .stat strong { display: block; font-family: "Space Grotesk"; font-size: 1.6rem; }
+  .stat span { color: var(--muted); font-size: .8rem; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .about-grid p { color: var(--muted); margin-bottom: 16px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .88rem; }
+
+  /* Services */
+  .alt { background: var(--surface-2); }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .card-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* Resume */
+  .resume-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .resume-head .section-lead { margin-bottom: 0; }
+  .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .resume-col h3 { font-size: 1.3rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  .timeline { border-left: 2px solid var(--line); padding-left: 24px; }
+  .t-item { position: relative; padding-bottom: 32px; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before { content: ""; position: absolute; left: -31px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .t-date { font-size: .8rem; font-weight: 600; color: var(--accent); }
+  .t-item h4 { font-size: 1.05rem; margin: 4px 0 2px; }
+  .t-org { color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+  .t-item p, .t-item li { color: var(--muted); font-size: .93rem; }
+  .t-item ul { padding-left: 18px; }
+  .t-item strong { color: var(--text); font-weight: 600; }
+  .stack { margin-top: 40px; display: grid; gap: 18px; }
+  .stack h5 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .stack .chip { font-size: .82rem; padding: 4px 12px; }
+
+  /* Awards */
+  .award { display: flex; gap: 16px; align-items: flex-start; }
+  .award-icon { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
+  .award h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* Projects */
+  .project { padding: 0; overflow: hidden; }
+  .project-thumb { height: 160px; display: grid; place-items: center; font-family: "Space Grotesk"; font-weight: 700; font-size: 1.4rem; color: #fff; }
+  .project-body { padding: 24px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: .75rem; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+
+  /* Quotes (unused) */
+  .quote { font-size: 1rem; color: var(--text) !important; margin-bottom: 20px; }
+  .quote-by { display: flex; align-items: center; gap: 12px; }
+  .q-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 600; font-size: .9rem; }
+  .quote-by small { color: var(--muted); display: block; }
+
+  /* Contact */
+  .contact-box { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; box-shadow: var(--shadow); }
+  .contact-info p { color: var(--muted); margin-bottom: 24px; }
+  .contact-line { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--muted); }
+  .contact-line svg { color: var(--accent); flex-shrink: 0; }
+  form { display: grid; gap: 14px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  input, textarea, select { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: .95rem; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  textarea { min-height: 120px; resize: vertical; }
+  .form-note { font-size: .85rem; color: var(--accent); min-height: 1.2em; }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: .9rem; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .socials { display: flex; gap: 10px; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .resume-grid, .contact-box { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .contact-box { padding: 32px; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    section { padding: 72px 0; }
+    .hero { padding: 72px 0; }
+    .grid-3, .grid-2, .row-2 { grid-template-columns: 1fr; }
+    .menu-btn { display: grid; }
+    .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--surface); border-bottom: 1px solid var(--line); padding: 8px 16px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { display: block; padding: 12px 0; }
+    .nav-actions .btn { display: none; }
+    .contact-box { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="logo">Swadhin<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="badge"><span class="dot"></span> Open to consulting &amp; collaborations</div>
+        <h1>I build <em>AI-powered</em>, accessible products used by millions.</h1>
+        <p>Senior Software Engineer at Microsoft with 11+ years across Microsoft, JP Morgan, Siemens and Cerner — shipping full-stack, cloud and Generative AI solutions from idea to production.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Let's work together →</a>
+          <a href="#resume" class="btn btn-ghost">View resume</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="avatar">SN</div>
+        <h3>Swadhin Nayak</h3>
+        <div class="role">Senior Software Engineer · Microsoft<br/>Bangalore, India</div>
+        <div class="stats">
+          <div class="stat"><strong data-count="11" data-suffix="+">0</strong><span>Years exp.</span></div>
+          <div class="stat"><strong data-count="5">0</strong><span>Companies</span></div>
+          <div class="stat"><strong data-count="2" data-suffix="M+">0</strong><span>Daily uses of my Teams feature</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="eyebrow">About me</div>
+        <h2 class="section-title">Engineer by craft, problem-solver by nature.</h2>
+      </div>
+      <div class="reveal">
+        <p>I'm a Senior Software Engineer at Microsoft, where I lead the team building Microsoft's new in-house careers site and use Azure OpenAI to build AI features like job recommendations and smart assistants for managers.</p>
+        <p>Over 11 years I've worked across healthcare, e-commerce, banking and big tech. I care about accessibility, performance and good engineering practice: testing, threat modeling, BCDR and keeping cloud costs down.</p>
+        <div class="skills">
+          <span class="chip">C# / .NET Core</span><span class="chip">JavaScript / TypeScript</span><span class="chip">Python</span>
+          <span class="chip">React / Next.js</span><span class="chip">Node.js</span><span class="chip">Azure OpenAI</span>
+          <span class="chip">Azure &amp; AWS</span><span class="chip">Kubernetes</span><span class="chip">Microservices</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow reveal">Services</div>
+      <h2 class="section-title reveal">What I can do for you</h2>
+      <p class="section-lead reveal">End-to-end help, from shaping the idea to shipping and scaling it.</p>
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M4 22a8 8 0 0 1 16 0"/><path d="M19 8h3M2 8h3"/></svg></div>
+          <h3>Generative AI Solutions</h3>
+          <p>Recommendation engines, chatbots and smart assistants with summarization and intent analysis, built on Azure OpenAI.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <h3>Full-Stack Web Apps</h3>
+          <p>Fast, localized web apps with React, Next.js and Angular on the front end and .NET Core or Node.js behind them.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+          <h3>APIs &amp; Microservices</h3>
+          <p>Service APIs, workflow engines and microservices on SQL Server, Cosmos DB, MongoDB and PostgreSQL that hold up at scale.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>Cloud Migration &amp; DevOps</h3>
+          <p>Moving legacy systems to Azure or AWS, with CI/CD, Docker, Kubernetes and Terraform/Bicep, and with an eye on cost.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8L7 17M17 7l2.8-2.8"/></svg></div>
+          <h3>Accessibility &amp; Performance</h3>
+          <p>Audits and fixes that make products usable for everyone and noticeably faster.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Tech Leadership &amp; Consulting</h3>
+          <p>Architecture reviews, engineering best practices (testing, threat modeling, BCDR) and mentoring for your team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="alt">
+    <div class="wrap">
+      <div class="resume-head">
+        <div>
+          <div class="eyebrow reveal">Resume</div>
+          <h2 class="section-title reveal">Experience &amp; education</h2>
+          <p class="section-lead reveal">A snapshot of where I've worked, what I've learned, and what I'm good at.</p>
+        </div>
+        <a href="resume.pdf" download class="btn btn-primary reveal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download CV
+        </a>
+      </div>
+      <div class="resume-grid">
+        <div class="resume-col reveal">
+          <h3>💼 Experience</h3>
+          <div class="timeline">
+            <div class="t-item">
+              <div class="t-date">Jun 2022 — Present</div>
+              <h4>Senior Software Engineer</h4>
+              <div class="t-org">Microsoft R&amp;D India · Bangalore</div>
+              <ul>
+                <li>Lead the GCS team building Microsoft's new in-house careers site: it cut <strong>$10M</strong> in third-party costs and is <strong>30% faster</strong>.</li>
+                <li>Built a GenAI job recommendation engine that lifted apply conversion from <strong>22% to 38%</strong>.</li>
+                <li>Built the Microsoft Teams name pronunciation feature, with <strong>2M+ daily uses</strong>.</li>
+                <li>First app in the org to reach <strong>Accessibility Grade B</strong>.</li>
+              </ul>
+            </div>
+            <div class="t-item">
+              <div class="t-date">Feb 2021 — Jun 2022</div>
+              <h4>Senior Associate</h4>
+              <div class="t-org">JP Morgan Technology Services</div>
+              <ul>
+                <li>Designed service APIs and a workflow engine for SalesHub pitch-document tracking.</li>
+                <li>Migrated legacy architecture to the cloud, with <strong>30%</strong> better performance.</li>
+                <li>Added SMS/email notifications that grew returning customers by <strong>~15%</strong>.</li>
+              </ul>
+            </div>
+            <div class="t-item">
+              <div class="t-date">2019 — Feb 2021</div>
+              <h4>Senior Software Engineer</h4>
+              <div class="t-org">Siemens Technology</div>
+              <ul>
+                <li>Built a loyalty points program that increased e-commerce sales by <strong>10%</strong>.</li>
+                <li>Built an in-page payment gateway for FD and MF products, reducing drop-offs.</li>
+                <li>Extended India services to the Singapore division.</li>
+              </ul>
+            </div>
+            <div class="t-item">
+              <div class="t-date">Sep 2016 — Feb 2019</div>
+              <h4>Software Development Engineer</h4>
+              <div class="t-org">Cerner Corporation</div>
+              <ul>
+                <li>Built a pharmacy ordering system with dose-validation APIs.</li>
+                <li>Moved all pharmacy apps to CI/CD, removing manual deployments.</li>
+              </ul>
+            </div>
+            <div class="t-item">
+              <div class="t-date">Apr 2015 — Aug 2016</div>
+              <h4>Software Development Engineer</h4>
+              <div class="t-org">SPI Pvt Ltd</div>
+              <ul>
+                <li>Migrated a corporate imports &amp; accounting app from mainframe IDMS to .NET.</li>
+                <li>Designed a data store <strong>~20% faster</strong> than the existing SQL DB.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="resume-col reveal">
+          <h3>🎓 Education</h3>
+          <div class="timeline">
+            <div class="t-item">
+              <div class="t-date">2010 — 2014</div>
+              <h4>B.Tech, Electronics &amp; Telecommunication</h4>
+              <div class="t-org">Biju Patnaik University of Technology</div>
+            </div>
+          </div>
+          <div class="stack">
+            <div><h5>Languages</h5><div class="skills"><span class="chip">C#</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">Python</span></div></div>
+            <div><h5>Frontend</h5><div class="skills"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Angular</span><span class="chip">Redux / Redux Saga</span><span class="chip">MobX</span></div></div>
+            <div><h5>Backend</h5><div class="skills"><span class="chip">ASP.NET Core</span><span class="chip">Entity Framework</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">SignalR</span><span class="chip">Redis</span></div></div>
+            <div><h5>Data</h5><div class="skills"><span class="chip">SQL Server</span><span class="chip">PostgreSQL</span><span class="chip">Cosmos DB</span><span class="chip">MongoDB</span><span class="chip">DynamoDB</span><span class="chip">Elasticsearch</span></div></div>
+            <div><h5>Cloud &amp; AI</h5><div class="skills"><span class="chip">Azure OpenAI</span><span class="chip">Azure AI Services</span><span class="chip">Azure ML</span><span class="chip">AKS</span><span class="chip">Functions &amp; Logic Apps</span><span class="chip">AWS (EC2, S3, Lambda, RDS)</span></div></div>
+            <div><h5>DevOps</h5><div class="skills"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Azure DevOps</span><span class="chip">Terraform</span><span class="chip">Bicep</span><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow reveal">Selected work</div>
+      <h2 class="section-title reveal">Products I've helped ship</h2>
+      <p class="section-lead reveal">Some of the work I'm proudest of, and what it achieved.</p>
+      <div class="grid-3">
+        <div class="card project reveal">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#4f46e5,#06b6d4)">Careers Site</div>
+          <div class="project-body">
+            <h3>Microsoft Careers Site</h3>
+            <p>A new in-house careers site that replaced a third-party vendor. It's localized, accessible and 30% faster, and it saves $10M.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">.NET Core</span><span class="tag">Azure</span><span class="tag">Accessibility</span></div>
+          </div>
+        </div>
+        <div class="card project reveal">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#ec4899,#f97316)">AI Job Match</div>
+          <div class="project-body">
+            <h3>GenAI Job Recommendations</h3>
+            <p>A recommendation engine for internal employees that raised apply conversion from 22% to 38%.</p>
+            <div class="tags"><span class="tag">Azure OpenAI</span><span class="tag">Python</span><span class="tag">GenAI</span></div>
+          </div>
+        </div>
+        <div class="card project reveal">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#10b981,#3b82f6)">Name Pronunciation</div>
+          <div class="project-body">
+            <h3>Teams Name Pronunciation</h3>
+            <p>A Microsoft Teams feature, used over 2 million times a day, that helps people say each other's names right.</p>
+            <div class="tags"><span class="tag">Microsoft Teams</span><span class="tag">Azure</span><span class="tag">Inclusion</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards" class="alt">
+    <div class="wrap">
+      <div class="eyebrow reveal">Recognition</div>
+      <h2 class="section-title reveal">Awards &amp; achievements</h2>
+      <p class="section-lead reveal">Recognition from Microsoft, JP Morgan and Siemens.</p>
+      <div class="grid-2">
+        <div class="card award reveal"><div class="award-icon">🏆</div><div><h3>3× Beacon Award, Microsoft</h3><p>Three in a row, for delivering the recommendation engine and the careers site (GCS).</p></div></div>
+        <div class="card award reveal"><div class="award-icon">🚀</div><div><h3>People's Choice, Microsoft Global Hackathon 2023</h3><p>Voted the favourite project at Microsoft's company-wide hackathon.</p></div></div>
+        <div class="card award reveal"><div class="award-icon">⭐</div><div><h3>Spot Award, JP Morgan</h3><p>For the smooth migration of two lines of business (CB and TS) into one.</p></div></div>
+        <div class="card award reveal"><div class="award-icon">🎖️</div><div><h3>2× Excellence Award, Siemens</h3><p>Including one for extraordinary performance in a quarter.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <div class="contact-info">
+          <div class="eyebrow">Contact</div>
+          <h2 class="section-title">Have a project in mind?</h2>
+          <p>Tell me a little about it. The form opens your email app with the message ready to send.</p>
+          <div class="contact-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> <a href="mailto:swadhin.ss16@gmail.com">swadhin.ss16@gmail.com</a></div>
+          <div class="contact-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg> <a href="https://www.linkedin.com/in/swadhin-nayak-504105127/" target="_blank" rel="noopener">linkedin.com/in/swadhin-nayak</a></div>
+          <div class="contact-line"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Bangalore, India · Open to remote</div>
+        </div>
+        <form id="contactForm">
+          <div class="row-2">
+            <input name="name" placeholder="Your name" required />
+            <input name="email" type="email" placeholder="Email address" required />
+          </div>
+          <select name="service">
+            <option>Generative AI Solutions</option><option>Full-Stack Web Apps</option><option>APIs &amp; Microservices</option>
+            <option>Cloud Migration &amp; DevOps</option><option>Accessibility &amp; Performance</option><option>Tech Leadership &amp; Consulting</option><option>Job opportunity</option>
+          </select>
+          <textarea name="message" placeholder="Tell me about your project…" required></textarea>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <div class="form-note" id="formNote"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> Swadhin Nayak. All rights reserved.</div>
+    <div class="socials">
+      <a class="icon-btn" href="mailto:swadhin.ss16@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/swadhin-nayak-504105127/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle (remembered per browser)
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // Mobile menu
+  const links = document.getElementById('navLinks');
+  document.getElementById('menuBtn').addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal on scroll + skill bars + counters
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        const end = +el.dataset.count; let n = 0;
+        const step = () => { n = Math.min(end, n + Math.ceil(end / 30)); el.textContent = n + (el.dataset.suffix || ''); if (n < end) requestAnimationFrame(step); };
+        step();
+      });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Contact form: opens the visitor's email app with the message filled in
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const subject = `${f.get('service')} enquiry from ${f.get('name')}`;
+    const body = `${f.get('message')}\n\n— ${f.get('name')} (${f.get('email')})`;
+    location.href = `mailto:swadhin.ss16@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById('formNote').textContent = 'Opening your email app…';
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
